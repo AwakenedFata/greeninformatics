@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-newsreader), "Newsreader", Georgia, serif;
+  --font-sans: var(--font-schibsted), "Schibsted Grotesk", system-ui, sans-serif;
+  --font-mono: var(--font-ibm-mono), "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+
+  /* White, Silver & Soft Matcha palette (WCAG AA/AAA verified) */
+  --bg: #fafbf9;
+  --surface: #f2f4f0;
+  --surface-raised: #ffffff;
+  --ink: #1f261f;
+  --muted: #596359;
+  --silver: #d4dad2;
+  --matcha-soft: #e3eddc;
+  --matcha: #7fa06d;
+  --matcha-deep: #3f5d37;
+
+  /* Minimal silver structural hairlines */
+  --rule: #dde2da;
+  --rule-strong: #b9c5b4;
+
+  /* Unified motion tokens */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-mid: 340ms;
+  --dur-slow: 500ms;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-schibsted), system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(127, 160, 109, 0.25);
+  color: var(--ink);
+}
+
+/* Typography roles */
+.font-display {
+  font-family: var(--font-newsreader), "Newsreader", Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-ibm-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean white & silver architectural surfaces */
+.sheet-panel {
+  background-color: var(--surface-raised);
+  border: 1px solid var(--rule);
+}
+
+.sheet-panel-muted {
+  background-color: var(--surface);
+  border: 1px solid var(--rule);
+}
+
+.hairline-rule {
+  height: 1px;
+  width: 100%;
+  background-color: var(--rule);
+}
+
+/* Subtle outlined numerals on light silver-white ground */
+.numeral-outline {
+  font-family: var(--font-newsreader), "Newsreader", Georgia, serif;
+  color: transparent;
+  -webkit-text-stroke: 1.15px #bcc5b9;
+  transition: -webkit-text-stroke-color var(--dur-mid) var(--ease-standard);
+}
+
+.group:hover .numeral-outline {
+  -webkit-text-stroke-color: var(--matcha-deep);
+}
+
+/* Hide scrollbars cleanly for horizontal rails */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Accessible high-visibility focus ring */
+:focus-visible {
+  outline: 2px solid var(--matcha-deep);
+  outline-offset: 3px;
+}
+
+/* Minimal silver scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c5ccc2;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--matcha);
+}
+
+/* Hide native cursor only when desktop custom cursor is active */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"] {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
