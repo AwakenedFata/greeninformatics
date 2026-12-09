@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
+import { INFOGRAPHICS } from "@/data/infographics";
 
 const NAV_LINKS = [
   { label: "Manifesto", href: "#manifesto" },
@@ -12,7 +13,11 @@ const NAV_LINKS = [
   { label: "Peran", href: "#peran" },
 ];
 
-export function Navbar() {
+interface NavbarProps {
+  totalWorks?: number;
+}
+
+export function Navbar({ totalWorks = INFOGRAPHICS.length }: NavbarProps) {
   const { scrollTo } = useSmoothScroll();
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -88,7 +93,7 @@ export function Navbar() {
               className="hidden items-center gap-1.5 rounded-sm border border-[var(--rule)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink)] transition-colors duration-200 hover:border-[var(--matcha)] hover:bg-[var(--matcha-soft)]/70 md:inline-flex"
             >
               <span className="font-mono-tabular text-[var(--matcha-deep)]">
-                9
+                {totalWorks}
               </span>
               <span>Karya</span>
             </button>

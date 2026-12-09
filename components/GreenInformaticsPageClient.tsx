@@ -54,7 +54,7 @@ function GreenInformaticsPageContent({
     <>
       <PageReveal />
       <CustomCursor />
-      <Navbar />
+      <Navbar totalWorks={infographics.length} />
 
       <main id="main-content">
         <HeroSection infographics={infographics} />
