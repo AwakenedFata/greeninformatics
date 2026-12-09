@@ -112,6 +112,15 @@ export const INFOGRAPHICS: InfographicItem[] = [
       "Kontras antara klaster GPU yang panas dan boros daya akibat inferensi masif melawan arsitektur routing hijau yang menidurkan node server secara adaptif saat beban menurun.",
   },
   {
+    id: "case-study-1",
+    file: "Case Study 1.png",
+    title: "Green Campus",
+    caseStudy: "AI Energy Crisis",
+    role: "Sustainability Officer",
+    group: "Kelompok 1 Zainal Fata Abdillah - Trinita Adelia",
+    summary: "-",
+  },
+  {
     id: "pertanian-presisi",
     file: "Pertanian Presisi.jpeg",
     title: "Pertanian Presisi: AI untuk Panen Kopi Berkelanjutan",
